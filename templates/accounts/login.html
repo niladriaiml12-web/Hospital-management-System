@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Login — HMS{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card">
+  <div class="auth-logo"><i class="bi bi-hospital"></i></div>
+  <h2>Welcome Back</h2>
+  <p class="auth-sub">Sign in to your HMS account</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Username</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <div class="mb-4">
+      <label>Password</label>
+      {{ form.password }}
+      {% if form.password.errors %}
+        <ul class="errorlist">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 mb-3" style="font-size:.85rem">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary">Sign In</button>
+  </form>
+
+  <span class="auth-link">
+    New patient? <a href="{% url 'accounts:patient_register' %}">Register here</a>
+  </span>
+  <span class="auth-link mt-1">
+    Doctor? <a href="{% url 'accounts:doctor_register' %}">Register as Doctor</a>
+  </span>
+</div>
+{% endblock %}

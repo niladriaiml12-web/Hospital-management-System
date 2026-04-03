@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Appointments — HMS{% endblock %}
+{% block page_title %}Appointments{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1>Appointments</h1>
+    <p>Track and manage appointments</p>
+  </div>
+  <a href="{% url 'appointments:book' %}" class="btn btn-primary">
+    <i class="bi bi-calendar-plus me-1"></i>Book New
+  </a>
+</div>
+
+<div class="hms-card">
+  {% if appointments %}
+  <table class="hms-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date & Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td style="font-size:.8rem;color:var(--text-muted);">{{ appt.pk }}</td>
+        <td>{{ appt.patient.get_full_name }}</td>
+        <td>{{ appt.doctor.get_full_name }}</td>
+        <td style="font-size:.875rem;">
+          {{ appt.appointment_date }}<br>
+          <small class="text-muted">{{ appt.appointment_time|time:"H:i" }}</small>
+        </td>
+        <td style="font-size:.8rem;color:var(--text-secondary);">{{ appt.reason|truncatechars:35 }}</td>
+        <td><span class="status-badge badge-{{ appt.status|lower }}">{{ appt.get_status_display }}</span></td>
+        <td>
+          <div class="d-flex gap-1">
+            <a href="{% url 'appointments:detail' appt.pk %}" class="btn btn-sm btn-outline-primary" style="border-radius:7px;font-size:.75rem;">View</a>
+            <a href="{% url 'appointments:update' appt.pk %}" class="btn btn-sm btn-outline-secondary" style="border-radius:7px;font-size:.75rem;">Update</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="text-center py-5">
+      <i class="bi bi-calendar-x" style="font-size:2.5rem;color:var(--text-muted);"></i>
+      <p class="text-muted mt-2">No appointments found.</p>
+      <a href="{% url 'appointments:book' %}" class="btn btn-primary btn-sm mt-1">Book First Appointment</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

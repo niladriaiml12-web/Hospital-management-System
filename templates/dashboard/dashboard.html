@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HMS{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Welcome, {{ request.user.get_full_name|default:request.user.username }} 👋</h1>
+  <p>Here's what's happening in the hospital today.</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ total_patients }}</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-person-badge-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ total_doctors }}</div>
+        <div class="stat-label">Total Doctors</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon amber"><i class="bi bi-calendar-check-fill"></i></div>
+      <div>
+        <div class="stat-value">{{ today_appointments }}</div>
+        <div class="stat-label">Today's Appointments</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card">
+      <div class="stat-icon red"><i class="bi bi-receipt-cutoff"></i></div>
+      <div>
+        <div class="stat-value">{{ pending_bills }}</div>
+        <div class="stat-label">Pending Bills</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recent Appointments -->
+  <div class="col-lg-7">
+    <div class="hms-card">
+      <div class="section-header">
+        <h5><i class="bi bi-calendar3 me-2 text-primary"></i>Recent Appointments</h5>
+        <a href="{% url 'appointments:my_appointments' %}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;">View All</a>
+      </div>
+      {% if recent_appointments %}
+      <table class="hms-table">
+        <thead>
+          <tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for appt in recent_appointments %}
+          <tr>
+            <td>{{ appt.patient.get_full_name }}</td>
+            <td>{{ appt.doctor.get_full_name }}</td>
+            <td>{{ appt.appointment_date }}</td>
+            <td>
+              <span class="status-badge badge-{{ appt.status|lower }}">{{ appt.get_status_display }}</span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="text-muted text-center py-4">No appointments yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Recent Patients -->
+  <div class="col-lg-5">
+    <div class="hms-card">
+      <div class="section-header">
+        <h5><i class="bi bi-people me-2 text-primary"></i>Recent Patients</h5>
+        <a href="{% url 'patients:list' %}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;">View All</a>
+      </div>
+      {% if recent_patients %}
+        {% for patient in recent_patients %}
+        <div class="d-flex align-items-center gap-3 py-2{% if not forloop.last %} border-bottom{% endif %}">
+          <div class="avatar-sm">{{ patient.first_name|first|upper }}</div>
+          <div class="flex-1">
+            <div class="fw-600" style="font-size:.875rem;font-weight:600;">{{ patient.get_full_name }}</div>
+            <div style="font-size:.78rem;color:var(--text-secondary);">{{ patient.patient_id }} • {{ patient.blood_group }}</div>
+          </div>
+          <a href="{% url 'patients:detail' patient.patient_id %}" class="btn btn-sm btn-light" style="border-radius:8px;font-size:.75rem;">View</a>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted text-center py-4">No patients registered yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Patient / Doctor specific sections -->
+{% if my_appointments %}
+<div class="row g-4 mt-1">
+  <div class="col-12">
+    <div class="hms-card">
+      <div class="section-header">
+        <h5><i class="bi bi-calendar-event me-2 text-primary"></i>My Appointments</h5>
+        <a href="{% url 'appointments:book' %}" class="btn btn-primary btn-sm">Book New</a>
+      </div>
+      <table class="hms-table">
+        <thead><tr><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for appt in my_appointments %}
+          <tr>
+            <td>{{ appt.doctor.get_full_name }}</td>
+            <td>{{ appt.appointment_date }}</td>
+            <td>{{ appt.appointment_time|time:"H:i" }}</td>
+            <td>{{ appt.reason|truncatechars:30 }}</td>
+            <td><span class="status-badge badge-{{ appt.status|lower }}">{{ appt.get_status_display }}</span></td>
+            <td><a href="{% url 'appointments:detail' appt.pk %}" class="btn btn-sm btn-light" style="border-radius:8px;font-size:.75rem;">Details</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

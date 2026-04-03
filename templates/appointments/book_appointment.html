@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment — HMS{% endblock %}
+{% block page_title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Book an Appointment</h1>
+  <p>Schedule a consultation with one of our doctors</p>
+</div>
+
+<div class="hms-card" style="max-width:600px;">
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label fw-600">Doctor</label>
+      {{ form.doctor }}
+      {% if form.doctor.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.doctor.errors }}</div>{% endif %}
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-600">Date</label>
+        {{ form.appointment_date }}
+        {% if form.appointment_date.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.appointment_date.errors }}</div>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-600">Time</label>
+        {{ form.appointment_time }}
+        {% if form.appointment_time.errors %}<div class="text-danger" style="font-size:.8rem;">{{ form.appointment_time.errors }}</div>{% endif %}
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label fw-600">Reason for Visit</label>
+      {{ form.reason }}
+    </div>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 mb-3" style="font-size:.85rem;">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Confirm Booking</button>
+      <a href="{% url 'appointments:my_appointments' %}" class="btn btn-light">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

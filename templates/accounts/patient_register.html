@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Patient Registration — HMS{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card" style="max-width:600px;">
+  <div class="auth-logo"><i class="bi bi-person-plus"></i></div>
+  <h2>Patient Registration</h2>
+  <p class="auth-sub">Create your HMS patient account</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label>Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}<ul class="errorlist">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>First Name</label>
+        {{ form.first_name }}
+      </div>
+      <div class="col-md-6">
+        <label>Last Name</label>
+        {{ form.last_name }}
+      </div>
+      <div class="col-md-6">
+        <label>Phone</label>
+        {{ form.phone }}
+      </div>
+      <div class="col-md-6">
+        <label>Date of Birth</label>
+        {{ form.date_of_birth }}
+      </div>
+      <div class="col-md-4">
+        <label>Gender</label>
+        {{ form.gender }}
+      </div>
+      <div class="col-md-4">
+        <label>Blood Group</label>
+        {{ form.blood_group }}
+      </div>
+      <div class="col-md-4">
+        <label>Emergency Contact</label>
+        {{ form.emergency_contact }}
+      </div>
+      <div class="col-12">
+        <label>Address</label>
+        {{ form.address }}
+      </div>
+      <div class="col-md-6">
+        <label>Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<ul class="errorlist">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 mt-3" style="font-size:.85rem">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary mt-3">Create Account</button>
+  </form>
+
+  <span class="auth-link">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></span>
+</div>
+{% endblock %}

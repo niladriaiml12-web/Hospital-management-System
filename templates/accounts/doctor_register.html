@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Doctor Registration — HMS{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card" style="max-width:580px;">
+  <div class="auth-logo"><i class="bi bi-person-badge"></i></div>
+  <h2>Doctor Registration</h2>
+  <p class="auth-sub">Join our HMS medical team</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label>Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>Email</label>
+        {{ form.email }}
+      </div>
+      <div class="col-md-6">
+        <label>First Name</label>
+        {{ form.first_name }}
+      </div>
+      <div class="col-md-6">
+        <label>Last Name</label>
+        {{ form.last_name }}
+      </div>
+      <div class="col-md-6">
+        <label>Phone</label>
+        {{ form.phone }}
+      </div>
+      <div class="col-md-6">
+        <label>Speciality</label>
+        {{ form.speciality }}
+      </div>
+      <div class="col-md-6">
+        <label>Consultation Fee (₹)</label>
+        {{ form.consultation_fee }}
+      </div>
+      <div class="col-md-6">
+        <label>Years of Experience</label>
+        {{ form.experience_years }}
+      </div>
+      <div class="col-12">
+        <label>Bio</label>
+        {{ form.bio }}
+      </div>
+      <div class="col-md-6">
+        <label>Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="col-md-6">
+        <label>Confirm Password</label>
+        {{ form.password2 }}
+      </div>
+    </div>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 mt-3" style="font-size:.85rem">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary mt-3">Register as Doctor</button>
+  </form>
+
+  <span class="auth-link">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></span>
+</div>
+{% endblock %}

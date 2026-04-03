@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Doctors — HMS{% endblock %}
+{% block page_title %}Doctors{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex align-items-center justify-content-between">
+  <div>
+    <h1>Medical Staff</h1>
+    <p>Browse available doctors by speciality</p>
+  </div>
+</div>
+
+<!-- Speciality Filter -->
+<div class="hms-card mb-4" style="padding:16px 20px;">
+  <form method="get" class="d-flex flex-wrap gap-2 align-items-center">
+    <label class="fw-600" style="font-size:.875rem;">Filter:</label>
+    <select name="speciality" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
+      <option value="">All Specialities</option>
+      {% for code, label in specialities %}
+        <option value="{{ code }}" {% if selected_speciality == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    {% if selected_speciality %}
+      <a href="{% url 'doctors:list' %}" class="btn btn-sm btn-outline-secondary" style="border-radius:8px;">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+<div class="row g-4">
+  {% for doctor in doctors %}
+  <div class="col-md-6 col-xl-4">
+    <div class="hms-card h-100">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <div class="avatar-sm" style="width:54px;height:54px;font-size:1.2rem;border-radius:14px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+          {{ doctor.first_name|first|upper }}
+        </div>
+        <div>
+          <h6 class="mb-0 fw-700">{{ doctor.get_full_name }}</h6>
+          <small class="text-muted">{{ doctor.get_speciality_display }}</small>
+          <div class="mt-1">
+            {% if doctor.is_available %}
+              <span class="status-badge badge-completed">Available</span>
+            {% else %}
+              <span class="status-badge badge-cancelled">Unavailable</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <ul class="list-unstyled" style="font-size:.8rem;color:var(--text-secondary);">
+        <li class="mb-1"><i class="bi bi-phone me-1"></i>{{ doctor.phone }}</li>
+        <li class="mb-1"><i class="bi bi-currency-rupee me-1"></i>Consultation: ₹{{ doctor.consultation_fee }}</li>
+        <li><i class="bi bi-award me-1"></i>{{ doctor.experience_years }} yrs experience</li>
+      </ul>
+
+      {% if doctor.bio %}
+      <p style="font-size:.8rem;color:var(--text-secondary);border-top:1px solid var(--border);padding-top:10px;margin-top:10px;">{{ doctor.bio|truncatechars:100 }}</p>
+      {% endif %}
+
+      <a href="{% url 'doctors:detail' doctor.doctor_id %}" class="btn btn-outline-primary btn-sm w-100 mt-1" style="border-radius:8px;">
+        View Profile
+      </a>
+    </div>
+  </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="hms-card text-center py-5">
+        <i class="bi bi-person-badge" style="font-size:2.5rem;color:var(--text-muted);"></i>
+        <p class="text-muted mt-2">No doctors found for the selected speciality.</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
